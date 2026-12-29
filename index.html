@@ -7,20 +7,21 @@
   <meta name="description" content="ChipeadorOnline en Sarandí, Avellaneda. Reparación de consolas PS1, PS2, PS3, PS4, PS5, PSP, Wii, Xbox y Xbox 360 RGH. Micro-soldadura HDMI/IC, metal líquido PS5, pasta MX-4, pads térmicos, joysticks y accesorios 3D." />
   <meta name="theme-color" content="#07090f" />
 
-  <!-- Open Graph / Vista previa al compartir -->
+  <!-- Open Graph / Vista previa al compartir (subí preview.png 1200x630 al repo para mostrar imagen) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_AR" />
   <meta property="og:title" content="ChipeadorOnline — Reparación de Consolas y Micro-soldadura" />
   <meta property="og:description" content="Presupuestos, turnos, micro-soldadura, mantenimiento térmico (metal líquido PS5 / MX-4 / pads), joysticks y accesorios 3D en Sarandí, Avellaneda." />
   <meta property="og:url" content="https://chipeadoronline.github.io/chipeadoronline-links/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://chipeadoronline.github.io/chipeadoronline-links/preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ChipeadorOnline — Reparación de Consolas y Micro-soldadura" />
   <meta name="twitter:description" content="Reparación de consolas, micro-soldadura y accesorios 3D en Sarandí, Avellaneda." />
+  <meta name="twitter:image" content="https://chipeadoronline.github.io/chipeadoronline-links/preview.png" />
 
   <!-- Favicon SVG inline -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307090f'/%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='none' stroke='%2300f0ff' stroke-width='3'/%3E%3Cpath d='M20 32h8m-4-4v8' stroke='%2300f0ff' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='41' cy='29' r='2.4' fill='%23b026ff'/%3E%3Ccircle cx='46' cy='35' r='2.4' fill='%2300f0ff'/%3E%3Cpath d='M43 18H21a8 8 0 0 0-7.9 7.1l-1 8A6 6 0 0 0 18 40c2.2 0 3.4-1 4.6-2.2l2.2-2.2A4 4 0 0 1 27.6 34h8.8a4 4 0 0 1 2.8 1.2l2.2 2.2C42.6 38.6 43.8 40 46 40a6 6 0 0 0 5.9-6.9l-1-8A8 8 0 0 0 43 18z' fill='none' stroke='%23e2e8f0' stroke-width='2.8' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -33,7 +34,7 @@
       --panel-bg: rgba(13, 19, 34, 0.88);
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
@@ -41,6 +42,7 @@
     }
 
     body {
+      margin: 0;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-void);
       color: #f8fafc;
@@ -48,7 +50,14 @@
       min-height: 100dvh;
       overflow-x: hidden;
       position: relative;
+      padding: 24px 16px 40px;
+      display: flex;
+      justify-content: center;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (min-width: 640px) {
+      body { padding: 44px 16px 56px; }
     }
 
     /* Ambient dual neon glows + subtle radial grid */
@@ -75,17 +84,105 @@
       opacity: 0.55;
     }
 
-    .font-display {
-      font-family: 'Orbitron', sans-serif;
+    .main-wrap {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .neon-title {
-      text-shadow:
-        0 0 18px rgba(0, 240, 255, 0.45),
-        0 0 40px rgba(176, 38, 255, 0.25);
+    /* Top utility bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    /* GPU-composited animated aura avatar */
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      font-size: 11px;
+      font-weight: 500;
+      color: #a7f3d0;
+    }
+
+    .ping-wrap {
+      position: relative;
+      display: inline-flex;
+      width: 8px;
+      height: 8px;
+    }
+
+    .ping-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #34d399;
+      opacity: 0.75;
+      animation: pingAnim 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .ping-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #34d399;
+    }
+
+    @keyframes pingAnim {
+      75%, 100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .top-btn:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(0, 240, 255, 0.45);
+    }
+    .top-btn svg {
+      width: 13px;
+      height: 13px;
+      color: #67e8f9;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
     .avatar-aura {
       position: relative;
       width: 96px;
@@ -94,6 +191,10 @@
       background: linear-gradient(145deg, rgba(13, 19, 34, 0.98), rgba(22, 15, 46, 0.95));
       border: 2px solid rgba(0, 240, 255, 0.85);
       box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
     }
 
     .avatar-aura::before {
@@ -110,23 +211,105 @@
     }
 
     @keyframes auraPulse {
-      0%, 100% {
-        opacity: 0.62;
-        transform: scale(0.96);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.06);
-      }
+      0%, 100% { opacity: 0.62; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    .avatar-svg {
+      width: 48px;
+      height: 48px;
+      color: #67e8f9;
+      filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.45));
+    }
+
+    .avatar-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 9999px;
+      display: block;
+    }
+
+    .font-display {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 0.025em;
+      color: #ffffff;
+      text-shadow:
+        0 0 18px rgba(0, 240, 255, 0.45),
+        0 0 40px rgba(176, 38, 255, 0.25);
+    }
+
+    @media (min-width: 640px) {
+      .brand-title { font-size: 30px; }
+    }
+
+    .brand-sub {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.4;
+      max-width: 320px;
+    }
+
+    .maps-pill {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #a5f3fc;
+      text-decoration: none;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.14);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .maps-pill:hover {
+      background: rgba(6, 182, 212, 0.2);
+      border-color: rgba(103, 232, 249, 0.72);
+    }
+    .maps-pill svg { width: 14px; height: 14px; color: #67e8f9; flex-shrink: 0; }
+    .maps-arrow { color: rgba(103, 232, 249, 0.75); font-size: 10px; }
+
+    /* Focus outline */
+    .neon-card:focus-visible,
+    .social-circle:focus-visible,
+    button:focus-visible,
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--neon-cyan);
+      outline-offset: 2px;
     }
 
     /* Glassmorphism CTA cards */
     .neon-card {
       position: relative;
+      width: 100%;
       background: var(--panel-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(0, 240, 255, 0.22);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      text-decoration: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      overflow: hidden;
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.11),
         0 10px 26px rgba(0, 0, 0, 0.45);
@@ -142,114 +325,559 @@
       transform: translateY(0) scale(0.99);
     }
 
-    .neon-card:focus-visible,
-    .social-circle:focus-visible,
-    button:focus-visible,
-    a:focus-visible {
-      outline: 2px solid var(--neon-cyan);
-      outline-offset: 2px;
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
     }
 
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-icon svg { width: 22px; height: 22px; }
+    .card-icon--sm svg { width: 20px; height: 20px; }
+
+    .icon-amber { background: rgba(251, 191, 36, 0.15); border: 1px solid rgba(252, 211, 77, 0.4); color: #fcd34d; }
+    .icon-emerald { background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(110, 231, 183, 0.4); color: #6ee7b7; }
+    .icon-purple { background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(192, 132, 252, 0.35); color: #d8b4fe; }
+    .icon-catalog { background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.3); color: #fcd34d; }
+    .icon-rose { background: rgba(244, 63, 94, 0.15); border: 1px solid rgba(251, 113, 133, 0.35); color: #fb7185; }
+    .icon-cyan { background: rgba(34, 211, 238, 0.15); border: 1px solid rgba(103, 232, 249, 0.35); color: #67e8f9; }
+    .icon-fuchsia { background: rgba(217, 70, 239, 0.15); border: 1px solid rgba(232, 121, 249, 0.35); color: #f0abfc; }
+
+    .card-body { min-width: 0; flex: 1; }
+
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 15px;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .card-desc {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+    .card-desc--light { color: #cbd5e1; }
+
+    .card-arrow {
+      font-size: 20px;
+      line-height: 1;
+      color: #94a3b8;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .neon-card:hover .card-arrow { transform: translateX(4px); }
+
+    .badge {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      line-height: 1.4;
+    }
+    .badge-purple { background: rgba(192, 132, 252, 0.15); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.4); }
+    .badge-amber { background: rgba(251, 191, 36, 0.15); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.4); }
+    .badge-stars { background: rgba(251, 191, 36, 0.12); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.35); letter-spacing: 0.08em; }
+    .badge-cyan { background: rgba(34, 211, 238, 0.15); color: #a5f3fc; border: 1px solid rgba(34, 211, 238, 0.4); font-size: 9px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; }
+
+    /* Specific Card Accents */
     .card-review {
       border-color: rgba(250, 204, 21, 0.55);
-      box-shadow:
-        inset 0 1px 0 rgba(254, 240, 138, 0.24),
-        0 0 24px rgba(250, 204, 21, 0.16),
-        0 10px 26px rgba(0, 0, 0, 0.48);
+      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.24), 0 0 24px rgba(250, 204, 21, 0.16), 0 10px 26px rgba(0, 0, 0, 0.48);
     }
+    .card-review .card-arrow { color: rgba(252, 211, 77, 0.85); }
     .card-review:hover {
       border-color: rgba(250, 204, 21, 0.95);
-      box-shadow:
-        inset 0 1px 0 rgba(254, 240, 138, 0.34),
-        0 0 34px rgba(250, 204, 21, 0.32),
-        0 12px 28px rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.34), 0 0 34px rgba(250, 204, 21, 0.32), 0 12px 28px rgba(0, 0, 0, 0.55);
     }
 
     .card-whatsapp {
-      border-color: rgba(16, 185, 129, 0.6);
-      box-shadow:
-        inset 0 1px 0 rgba(110, 231, 183, 0.22),
-        0 0 24px rgba(16, 185, 129, 0.18),
-        0 10px 26px rgba(0, 0, 0, 0.48);
+      border-color: rgba(16, 185, 129, 0.62);
+      box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.22), 0 0 24px rgba(16, 185, 129, 0.18), 0 10px 26px rgba(0, 0, 0, 0.48);
     }
+    .card-whatsapp .card-arrow { color: rgba(110, 231, 183, 0.85); }
     .card-whatsapp:hover {
       border-color: rgba(52, 211, 153, 0.98);
-      box-shadow:
-        inset 0 1px 0 rgba(110, 231, 183, 0.34),
-        0 0 36px rgba(16, 185, 129, 0.35),
-        0 12px 28px rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.34), 0 0 36px rgba(16, 185, 129, 0.35), 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+    /* Subtle periodic shimmer sweep on primary WhatsApp CTA */
+    .card-whatsapp::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -60%;
+      width: 45%;
+      background: linear-gradient(105deg, transparent, rgba(110, 231, 183, 0.14), transparent);
+      transform: skewX(-18deg);
+      pointer-events: none;
+      animation: waShimmer 5.5s ease-in-out infinite;
+    }
+    @keyframes waShimmer {
+      0%, 72% { left: -60%; }
+      100% { left: 130%; }
     }
 
     .card-services {
       border-color: rgba(176, 38, 255, 0.48);
-      box-shadow:
-        inset 0 1px 0 rgba(216, 180, 254, 0.16),
-        0 0 22px rgba(176, 38, 255, 0.15),
-        0 10px 26px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 1px 0 rgba(216, 180, 254, 0.16), 0 0 22px rgba(176, 38, 255, 0.15), 0 10px 26px rgba(0, 0, 0, 0.45);
     }
+    .card-services .card-arrow { color: rgba(216, 180, 254, 0.85); }
     .card-services:hover {
       border-color: rgba(216, 180, 254, 0.92);
-      box-shadow:
-        inset 0 1px 0 rgba(216, 180, 254, 0.26),
-        0 0 32px rgba(176, 38, 255, 0.3),
-        0 12px 28px rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 1px 0 rgba(216, 180, 254, 0.26), 0 0 32px rgba(176, 38, 255, 0.3), 0 12px 28px rgba(0, 0, 0, 0.55);
     }
 
     .card-catalog {
       border: 1px dashed rgba(245, 158, 11, 0.52);
-      box-shadow:
-        inset 0 1px 0 rgba(253, 230, 138, 0.12),
-        0 0 20px rgba(245, 158, 11, 0.12);
+      box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.12), 0 0 20px rgba(245, 158, 11, 0.12);
     }
+    .card-catalog .card-arrow { color: rgba(252, 211, 77, 0.8); }
     .card-catalog:hover {
       border-color: rgba(251, 191, 36, 0.92);
-      box-shadow:
-        inset 0 1px 0 rgba(253, 230, 138, 0.22),
-        0 0 28px rgba(245, 158, 11, 0.26);
+      box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.22), 0 0 28px rgba(245, 158, 11, 0.26);
     }
 
-    .card-youtube:hover {
-      border-color: rgba(244, 63, 94, 0.85);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 28px rgba(244, 63, 94, 0.28);
+    .card-youtube:hover { border-color: rgba(244, 63, 94, 0.85); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 28px rgba(244, 63, 94, 0.28); }
+    .card-youtube:hover .card-arrow { color: #fda4af; }
+
+    .card-tiktok:hover { border-color: rgba(0, 240, 255, 0.85); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 28px rgba(0, 240, 255, 0.26); }
+    .card-tiktok:hover .card-arrow { color: #67e8f9; }
+
+    .card-instagram:hover { border-color: rgba(236, 72, 153, 0.88); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 28px rgba(176, 38, 255, 0.3); }
+    .card-instagram:hover .card-arrow { color: #f0abfc; }
+
+    /* FAQ Accordion */
+    .faq-section {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .card-tiktok:hover {
-      border-color: rgba(0, 240, 255, 0.85);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 28px rgba(0, 240, 255, 0.26);
+    .faq-heading {
+      margin: 0 0 2px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
     }
 
-    .card-instagram:hover {
-      border-color: rgba(236, 72, 153, 0.88);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 28px rgba(176, 38, 255, 0.3);
+    .faq-item {
+      background: rgba(13, 19, 34, 0.78);
+      border: 1px solid rgba(0, 240, 255, 0.16);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .faq-item[open] {
+      border-color: rgba(0, 240, 255, 0.4);
+      background: rgba(15, 23, 42, 0.92);
     }
 
-    /* Social circular footer buttons */
+    .faq-summary {
+      list-style: none;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .faq-summary::-webkit-details-marker { display: none; }
+
+    .faq-chevron {
+      color: #67e8f9;
+      font-size: 14px;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      padding: 0 14px 12px;
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .social-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
     .social-circle {
       width: 44px;
       height: 44px;
       border-radius: 9999px;
       background: rgba(13, 19, 34, 0.92);
       border: 1px solid rgba(0, 240, 255, 0.26);
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 14px rgba(0, 240, 255, 0.1);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
     }
-    .social-circle:hover {
-      transform: translateY(-2px);
-    }
+    .social-circle svg { width: 17px; height: 17px; }
+    .social-circle:hover { transform: translateY(-2px); }
     .social-yt:hover { border-color: #fb7185; color: #fb7185; box-shadow: 0 0 20px rgba(244, 63, 94, 0.38); }
     .social-tt:hover { border-color: #00f0ff; color: #00f0ff; box-shadow: 0 0 20px rgba(0, 240, 255, 0.38); }
     .social-ig:hover { border-color: #e879f9; color: #e879f9; box-shadow: 0 0 20px rgba(232, 121, 249, 0.38); }
     .social-wa:hover { border-color: #34d399; color: #34d399; box-shadow: 0 0 20px rgba(16, 185, 129, 0.38); }
 
-    /* Console pills inside modals */
+    .copyright {
+      margin: 0;
+      font-size: 12px;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    /* Modals */
+    .modal-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px 12px 28px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    @media (min-width: 640px) {
+      .modal-shell { padding: 40px 16px; }
+      .modal-shell--center { align-items: center; }
+    }
+
+    .modal-shell.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 448px;
+      border-radius: 24px;
+      background: rgba(13, 19, 34, 0.98);
+      padding: 20px;
+      transform: translateY(10px) scale(0.97);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (min-width: 640px) {
+      .modal-card { padding: 24px; }
+    }
+
+    .modal-card--sm { max-width: 384px; text-align: center; }
+    .modal-card--purple { border: 1px solid rgba(192, 132, 252, 0.42); box-shadow: 0 0 50px rgba(176, 38, 255, 0.22); }
+    .modal-card--amber { border: 1px solid rgba(251, 191, 36, 0.42); box-shadow: 0 0 45px rgba(245, 158, 11, 0.2); }
+    .modal-card--cyan { border: 1px solid rgba(34, 211, 238, 0.45); box-shadow: 0 0 45px rgba(0, 240, 255, 0.22); }
+
+    .modal-shell.is-open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .modal-head--center {
+      position: relative;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .modal-head--center .modal-close {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .modal-sub {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .modal-sub--lg {
+      font-size: 13.5px;
+      margin-bottom: 16px;
+    }
+
+    .modal-hero-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+    .modal-hero-icon svg { width: 24px; height: 24px; }
+
+    .step-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+
+    .console-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+      padding: 4px;
+      margin-left: -4px;
+      margin-right: -4px;
+      border-radius: 12px;
+      transition: box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .console-pills.pulse-guide {
+      background: rgba(0, 240, 255, 0.08);
+      box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.6);
+    }
+
     .console-pill {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e2e8f0;
+      cursor: pointer;
       transition: all 0.18s ease;
     }
+    .console-pill:hover { border-color: rgba(0, 240, 255, 0.45); }
     .console-pill.is-active {
       background: rgba(0, 240, 255, 0.18);
       border-color: rgba(0, 240, 255, 0.85);
       color: #cffafe;
       box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+    }
+
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .service-row {
+      width: 100%;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .service-row:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(34, 211, 238, 0.5);
+    }
+    .service-row-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+    .service-row-desc {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .service-row-action {
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+    .service-row:hover .service-row-action { transform: translateX(2px); }
+
+    .txt-cyan { color: #67e8f9; }
+    .txt-purple { color: #d8b4fe; }
+    .txt-emerald { color: #6ee7b7; }
+    .txt-amber { color: #fcd34d; }
+    .txt-fuchsia { color: #f0abfc; }
+    .txt-slate { color: #cbd5e1; }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .catalog-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .catalog-btn:hover {
+      background: rgba(251, 191, 36, 0.15);
+      border-color: rgba(252, 211, 77, 0.6);
+    }
+    .col-span-2 { grid-column: span 2 / span 2; }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-primary-wa {
+      display: block;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: linear-gradient(to right, #34d399, #22d3ee);
+      color: #020617;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: filter 0.18s ease;
+    }
+    .btn-primary-wa:hover { filter: brightness(1.08); }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.11); }
+
+    /* QR Box */
+    .qr-frame {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 18px;
+      margin: 4px auto 14px;
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.25);
+      min-width: 224px;
+      min-height: 224px;
+    }
+    .qr-img {
+      width: 200px;
+      height: 200px;
+      display: block;
+    }
+    .qr-fallback {
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 600;
+      max-width: 180px;
+    }
+    .qr-url {
+      margin: 0 0 16px;
+      font-size: 11px;
+      color: #94a3b8;
+      word-break: break-all;
     }
 
     /* Entrance animation */
@@ -261,26 +889,20 @@
       animation: riseIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    /* Modal transitions */
-    .modal-shell {
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-    .modal-shell.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .modal-card {
-      transform: translateY(10px) scale(0.97);
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .modal-shell.is-open .modal-card {
-      transform: translateY(0) scale(1);
-    }
-
     /* Toast feedback */
     .toast-pill {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      z-index: 60;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background: rgba(13, 19, 34, 0.96);
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      color: #a5f3fc;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.28);
       opacity: 0;
       transform: translate(-50%, 16px);
       pointer-events: none;
@@ -293,7 +915,9 @@
 
     @media (prefers-reduced-motion: reduce) {
       .rise-in,
+      .ping-ring,
       .avatar-aura::before,
+      .card-whatsapp::after,
       .neon-card,
       .social-circle,
       .modal-shell,
@@ -304,42 +928,49 @@
     }
   </style>
 </head>
-<body class="px-4 py-6 sm:py-12 flex justify-center">
+<body>
   <div class="bg-ambient" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
 
-  <main class="relative z-10 w-full max-w-[480px] flex flex-col gap-3.5">
-    <!-- Top Bar: Status + Share -->
-    <div class="flex items-center justify-between gap-2 rise-in">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-[11px] font-medium text-emerald-200">
-        <span class="relative flex h-2 w-2">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+  <main class="main-wrap">
+    <!-- Top Bar: Status + QR + Share -->
+    <div class="top-bar rise-in">
+      <div class="status-pill">
+        <span class="ping-wrap">
+          <span class="ping-ring"></span>
+          <span class="ping-dot"></span>
         </span>
         Turnos y consultas online
       </div>
 
-      <button
-        id="share-btn"
-        type="button"
-        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-medium text-slate-200 transition"
-        aria-label="Compartir esta página"
-      >
-        <svg class="w-3.5 h-3.5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="18" cy="5" r="3" />
-          <circle cx="6" cy="12" r="3" />
-          <circle cx="18" cy="19" r="3" />
-          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-        </svg>
-        Compartir
-      </button>
+      <div class="top-actions">
+        <button id="qr-btn" type="button" class="top-btn" aria-label="Mostrar código QR">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h2" />
+          </svg>
+          QR
+        </button>
+
+        <button id="share-btn" type="button" class="top-btn" aria-label="Compartir esta página">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+          Compartir
+        </button>
+      </div>
     </div>
 
     <!-- Header -->
-    <header class="flex flex-col items-center text-center mb-2 rise-in" style="animation-delay: 0.03s;">
-      <div class="avatar-aura flex items-center justify-center mb-4">
-        <svg class="w-12 h-12 text-cyan-300 drop-shadow-[0_0_8px_rgba(0,240,255,0.45)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <header class="header rise-in" style="animation-delay: 0.03s;">
+      <div id="avatar-box" class="avatar-aura">
+        <svg id="avatar-fallback-svg" class="avatar-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 12h4m-2-2v4" />
           <circle cx="15.5" cy="11" r="0.8" fill="#b026ff" stroke="none" />
           <circle cx="17.5" cy="13" r="0.8" fill="#00f0ff" stroke="none" />
@@ -348,283 +979,294 @@
         </svg>
       </div>
 
-      <h1 class="font-display neon-title text-2xl sm:text-3xl font-extrabold tracking-wide text-white">
-        ChipeadorOnline
-      </h1>
-      <p class="text-sm text-slate-300 mt-1.5 leading-snug max-w-xs">
-        Reparación de consolas • Micro-soldadura • Accesorios 3D
-      </p>
+      <h1 class="font-display brand-title">ChipeadorOnline</h1>
+      <p class="brand-sub">Reparación de consolas • Micro-soldadura • Accesorios 3D</p>
 
       <a
         id="cta-maps"
         href="https://maps.google.com/?q=Sarandi,+Avellaneda,+Buenos+Aires,+Argentina"
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-cyan-200 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/35 hover:border-cyan-300/70 shadow-[0_0_16px_rgba(0,240,255,0.14)] transition"
+        class="maps-pill"
       >
-        <svg class="w-3.5 h-3.5 text-cyan-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
           <circle cx="12" cy="10" r="3" />
         </svg>
         <span>Sarandí, Avellaneda • Argentina</span>
-        <span class="text-cyan-300/75 text-[10px]">↗</span>
+        <span class="maps-arrow">↗</span>
       </a>
     </header>
 
     <!-- 1. Google Review -->
-    <a id="cta-google" href="https://g.page/r/Cdlf3uReb23aEB0/review" target="_blank" rel="noopener noreferrer" class="neon-card card-review rounded-2xl p-4 flex items-center justify-between gap-3 group rise-in" style="animation-delay: 0.06s;">
-      <div class="flex items-center gap-3.5 min-w-0">
-        <div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-300/40 flex items-center justify-center shrink-0 text-amber-300">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <a id="cta-google" href="https://g.page/r/Cdlf3uReb23aEB0/review" target="_blank" rel="noopener noreferrer" class="neon-card card-review rise-in" style="animation-delay: 0.06s;">
+      <div class="card-left">
+        <div class="card-icon icon-amber">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
           </svg>
         </div>
-        <div class="min-w-0">
-          <div class="font-semibold text-[15px] text-white leading-snug">Dejar reseña en Google</div>
-          <p class="text-xs text-slate-300 mt-0.5 leading-snug">Si te sirvió el laburo, tu opinión me ayuda un montón</p>
+        <div class="card-body">
+          <div class="card-title-row">
+            <span class="card-title">Dejar reseña en Google</span>
+            <span class="badge badge-stars" aria-hidden="true">★★★★★</span>
+          </div>
+          <p class="card-desc card-desc--light">Si te sirvió el laburo, tu opinión me ayuda un montón</p>
         </div>
       </div>
-      <span class="text-amber-300/80 group-hover:translate-x-1 transition-transform text-xl shrink-0" aria-hidden="true">›</span>
+      <span class="card-arrow" aria-hidden="true">›</span>
     </a>
 
     <!-- 2. WhatsApp -->
-    <a id="cta-whatsapp" href="https://wa.me/5491156598444" target="_blank" rel="noopener noreferrer" class="neon-card card-whatsapp rounded-2xl p-4 flex items-center justify-between gap-3 group rise-in" style="animation-delay: 0.1s;">
-      <div class="flex items-center gap-3.5 min-w-0">
-        <div class="w-11 h-11 rounded-xl bg-emerald-400/15 border border-emerald-300/40 flex items-center justify-center shrink-0 text-emerald-300">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <a id="cta-whatsapp" href="https://wa.me/5491156598444" target="_blank" rel="noopener noreferrer" class="neon-card card-whatsapp rise-in" style="animation-delay: 0.1s;">
+      <div class="card-left">
+        <div class="card-icon icon-emerald">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
           </svg>
         </div>
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="font-semibold text-[15px] text-white leading-snug">WhatsApp / Consultas y Turnos</span>
+        <div class="card-body">
+          <div class="card-title-row">
+            <span class="card-title">WhatsApp / Consultas y Turnos</span>
           </div>
-          <p class="text-xs text-slate-300 mt-0.5 leading-snug">Presupuestos, turnos y soporte técnico directo</p>
+          <p class="card-desc card-desc--light">Presupuestos, turnos y soporte técnico directo</p>
         </div>
       </div>
-      <span class="text-emerald-300/80 group-hover:translate-x-1 transition-transform text-xl shrink-0" aria-hidden="true">›</span>
+      <span class="card-arrow" aria-hidden="true">›</span>
     </a>
 
-    <!-- 3. Servicios de Taller y Presupuestos (Interactive Modal) -->
-    <button
-      id="open-services-btn"
-      type="button"
-      class="neon-card card-services rounded-2xl p-4 flex items-center justify-between gap-3 text-left group rise-in"
-      style="animation-delay: 0.14s;"
-    >
-      <div class="flex items-center gap-3.5 min-w-0 flex-1">
-        <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-400/35 flex items-center justify-center shrink-0 text-purple-300">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <!-- 3. Servicios de Taller y Presupuestos -->
+    <button id="open-services-btn" type="button" class="neon-card card-services rise-in" style="animation-delay: 0.14s;">
+      <div class="card-left">
+        <div class="card-icon icon-purple">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
           </svg>
         </div>
-        <div class="min-w-0 flex-1">
-          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span class="font-semibold text-[15px] text-white leading-snug">Servicios de Taller y Presupuestos</span>
-            <span class="shrink-0 text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-full bg-purple-400/15 text-purple-200 border border-purple-400/40">
-              CONSULTAR
-            </span>
+        <div class="card-body">
+          <div class="card-title-row">
+            <span class="card-title">Servicios de Taller y Presupuestos</span>
+            <span class="badge badge-purple">CONSULTAR</span>
           </div>
-          <p class="text-xs text-slate-300 mt-0.5 leading-snug">Limpieza, micro-soldadura, joysticks, flasheo y 3D</p>
+          <p class="card-desc card-desc--light">Limpieza, micro-soldadura, joysticks, flasheo y 3D</p>
         </div>
       </div>
-      <span class="text-purple-300/80 group-hover:translate-x-1 transition-transform text-xl shrink-0" aria-hidden="true">›</span>
+      <span class="card-arrow" aria-hidden="true">›</span>
     </button>
 
-    <!-- 4. Catálogo de Juegos y Packs (Interactive Modal) -->
-    <button
-      id="open-catalog-btn"
-      type="button"
-      class="neon-card card-catalog rounded-2xl p-4 flex items-center justify-between gap-3 text-left group rise-in"
-      style="animation-delay: 0.18s;"
-    >
-      <div class="flex items-center gap-3.5 min-w-0 flex-1">
-        <div class="w-11 h-11 rounded-xl bg-amber-400/12 border border-amber-400/30 flex items-center justify-center shrink-0 text-amber-300">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <!-- 4. Catálogo de Juegos y Packs -->
+    <button id="open-catalog-btn" type="button" class="neon-card card-catalog rise-in" style="animation-delay: 0.18s;">
+      <div class="card-left">
+        <div class="card-icon icon-catalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <rect x="2" y="6" width="20" height="12" rx="6" />
             <path d="M6 12h4m-2-2v4M15 13h.01M18 11h.01" />
           </svg>
         </div>
-        <div class="min-w-0 flex-1">
-          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span class="font-semibold text-[15px] text-slate-100 leading-snug">Catálogo de Juegos y Packs</span>
-            <span class="shrink-0 text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/40">
-              ACTUALIZANDO
-            </span>
+        <div class="card-body">
+          <div class="card-title-row">
+            <span class="card-title">Catálogo de Juegos y Packs</span>
+            <span class="badge badge-amber">ACTUALIZANDO</span>
           </div>
-          <p class="text-xs text-slate-400 mt-0.5 leading-snug">PS1 • PS2 • PS3 • PS4 • PS5 • PSP • Wii • Xbox • Xbox 360 RGH</p>
+          <p class="card-desc">PS1 • PS2 • PS3 • PS4 • PS5 • PSP • Wii • Xbox • Xbox 360 RGH</p>
         </div>
       </div>
-      <span class="text-amber-300/75 group-hover:translate-x-1 transition-transform text-xl shrink-0" aria-hidden="true">›</span>
+      <span class="card-arrow" aria-hidden="true">›</span>
     </button>
 
     <!-- 5. YouTube -->
-    <a id="cta-youtube" href="https://www.youtube.com/channel/UCdt8vaGSTo8qjKGrm2hT89A?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="neon-card card-youtube rounded-2xl p-4 flex items-center justify-between gap-3 group rise-in" style="animation-delay: 0.22s;">
-      <div class="flex items-center gap-3.5 min-w-0">
-        <div class="w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-400/35 flex items-center justify-center shrink-0 text-rose-400">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <a id="cta-youtube" href="https://www.youtube.com/channel/UCdt8vaGSTo8qjKGrm2hT89A?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="neon-card card-youtube rise-in" style="animation-delay: 0.22s;">
+      <div class="card-left">
+        <div class="card-icon card-icon--sm icon-rose">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
           </svg>
         </div>
-        <div class="min-w-0">
-          <div class="font-semibold text-[15px] text-white leading-snug">YouTube — Tutoriales y Reparaciones</div>
-          <p class="text-xs text-slate-400 mt-0.5 leading-snug">Videos de reparaciones reales en el taller</p>
+        <div class="card-body">
+          <div class="card-title-row">
+            <span class="card-title">YouTube — Tutoriales y Reparaciones</span>
+          </div>
+          <p class="card-desc">Videos de reparaciones reales en el taller</p>
         </div>
       </div>
-      <span class="text-slate-400 group-hover:text-rose-300 group-hover:translate-x-1 transition-all text-xl shrink-0" aria-hidden="true">›</span>
+      <span class="card-arrow" aria-hidden="true">›</span>
     </a>
 
     <!-- 6. TikTok -->
-    <a id="cta-tiktok" href="https://www.tiktok.com/@chipeadoronline" target="_blank" rel="noopener noreferrer" class="neon-card card-tiktok rounded-2xl p-4 flex items-center justify-between gap-3 group rise-in" style="animation-delay: 0.26s;">
-      <div class="flex items-center gap-3.5 min-w-0">
-        <div class="w-11 h-11 rounded-xl bg-cyan-400/15 border border-cyan-300/35 flex items-center justify-center shrink-0 text-cyan-300">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <a id="cta-tiktok" href="https://www.tiktok.com/@chipeadoronline" target="_blank" rel="noopener noreferrer" class="neon-card card-tiktok rise-in" style="animation-delay: 0.26s;">
+      <div class="card-left">
+        <div class="card-icon card-icon--sm icon-cyan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
           </svg>
         </div>
-        <div class="min-w-0">
-          <div class="font-semibold text-[15px] text-white leading-snug">TikTok</div>
-          <p class="text-xs text-slate-400 mt-0.5 leading-snug">Clips rápidos de micro-soldadura y tips</p>
+        <div class="card-body">
+          <div class="card-title-row">
+            <span class="card-title">TikTok</span>
+          </div>
+          <p class="card-desc">Clips rápidos de micro-soldadura y tips</p>
         </div>
       </div>
-      <span class="text-slate-400 group-hover:text-cyan-300 group-hover:translate-x-1 transition-all text-xl shrink-0" aria-hidden="true">›</span>
+      <span class="card-arrow" aria-hidden="true">›</span>
     </a>
 
     <!-- 7. Instagram -->
-    <a id="cta-instagram" href="https://www.instagram.com/chipeadoronline_ok/" target="_blank" rel="noopener noreferrer" class="neon-card card-instagram rounded-2xl p-4 flex items-center justify-between gap-3 group rise-in" style="animation-delay: 0.3s;">
-      <div class="flex items-center gap-3.5 min-w-0">
-        <div class="w-11 h-11 rounded-xl bg-fuchsia-500/15 border border-fuchsia-400/35 flex items-center justify-center shrink-0 text-fuchsia-300">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <a id="cta-instagram" href="https://www.instagram.com/chipeadoronline_ok/" target="_blank" rel="noopener noreferrer" class="neon-card card-instagram rise-in" style="animation-delay: 0.3s;">
+      <div class="card-left">
+        <div class="card-icon card-icon--sm icon-fuchsia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
           </svg>
         </div>
-        <div class="min-w-0">
-          <div class="font-semibold text-[15px] text-white leading-snug">Instagram</div>
-          <p class="text-xs text-slate-400 mt-0.5 leading-snug">Novedades, trabajos y día a día en el taller</p>
+        <div class="card-body">
+          <div class="card-title-row">
+            <span class="card-title">Instagram</span>
+          </div>
+          <p class="card-desc">Novedades, trabajos y día a día en el taller</p>
         </div>
       </div>
-      <span class="text-slate-400 group-hover:text-fuchsia-300 group-hover:translate-x-1 transition-all text-xl shrink-0" aria-hidden="true">›</span>
+      <span class="card-arrow" aria-hidden="true">›</span>
     </a>
 
+    <!-- Preguntas Frecuentes -->
+    <section class="faq-section rise-in" style="animation-delay: 0.34s;" aria-label="Preguntas frecuentes">
+      <h2 class="faq-heading">Preguntas frecuentes</h2>
+      <div id="faq-list"></div>
+    </section>
+
     <!-- Footer -->
-    <footer class="mt-5 pt-2 flex flex-col items-center gap-3.5 rise-in" style="animation-delay: 0.34s;">
-      <nav class="flex items-center justify-center gap-3" aria-label="Accesos directos a redes">
-        <a id="soc-yt" href="https://www.youtube.com/channel/UCdt8vaGSTo8qjKGrm2hT89A?sub_confirmation=1" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="social-circle social-yt flex items-center justify-center text-slate-200">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <footer class="footer rise-in" style="animation-delay: 0.38s;">
+      <nav class="social-nav" aria-label="Accesos directos a redes">
+        <a id="soc-yt" href="https://www.youtube.com/channel/UCdt8vaGSTo8qjKGrm2hT89A?sub_confirmation=1" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="social-circle social-yt">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
           </svg>
         </a>
-        <a id="soc-tt" href="https://www.tiktok.com/@chipeadoronline" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="social-circle social-tt flex items-center justify-center text-slate-200">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <a id="soc-tt" href="https://www.tiktok.com/@chipeadoronline" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="social-circle social-tt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
           </svg>
         </a>
-        <a id="soc-ig" href="https://www.instagram.com/chipeadoronline_ok/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-circle social-ig flex items-center justify-center text-slate-200">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <a id="soc-ig" href="https://www.instagram.com/chipeadoronline_ok/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-circle social-ig">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
           </svg>
         </a>
-        <a id="soc-wa" href="https://wa.me/5491156598444" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-circle social-wa flex items-center justify-center text-slate-200">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <a id="soc-wa" href="https://wa.me/5491156598444" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-circle social-wa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
           </svg>
         </a>
       </nav>
-      <p class="text-xs text-slate-400 text-center">
+      <p class="copyright">
         © <span id="footer-year">2026</span> ChipeadorOnline • Sarandí, Argentina
       </p>
     </footer>
   </main>
 
-  <!-- Modal 1: Servicios de Taller y Presupuestos (Fijo arriba, crece solo hacia abajo) -->
-  <div id="services-modal" class="modal-shell fixed inset-0 z-50 flex items-start justify-center p-3 pt-4 pb-6 sm:p-4 sm:pt-10 sm:pb-10 overflow-y-auto bg-black/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="services-heading">
-    <div class="modal-card w-full max-w-md rounded-3xl bg-[#0d1322]/98 border border-purple-400/40 shadow-[0_0_50px_rgba(176,38,255,0.22)] p-5 sm:p-6">
-      <div class="flex items-start justify-between gap-3 mb-3">
+  <!-- Modal 1: Servicios de Taller (fijo arriba, crece solo hacia abajo) -->
+  <div id="services-modal" class="modal-shell" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="services-heading">
+    <div class="modal-card modal-card--purple">
+      <div class="modal-head">
         <div>
-          <span class="inline-block text-[10px] font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-purple-400/15 text-purple-200 border border-purple-400/35 mb-2">
-            PRESUPUESTO RÁPIDO
-          </span>
-          <h2 id="services-heading" class="font-display text-lg font-bold text-white">Servicios de Taller</h2>
-          <p class="text-xs text-slate-300 mt-1">Elegí la categoría para ver sus reparaciones específicas y consultar por WhatsApp.</p>
+          <span class="badge badge-purple" style="display:inline-block;margin-bottom:8px;">PRESUPUESTO RÁPIDO</span>
+          <h2 id="services-heading" class="font-display modal-title">Servicios de Taller</h2>
+          <p class="modal-sub">Elegí la categoría para ver sus reparaciones específicas y consultar por WhatsApp.</p>
         </div>
-        <button type="button" data-close-modal="services-modal" aria-label="Cerrar ventana" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 flex items-center justify-center text-slate-300 shrink-0">
-          ✕
-        </button>
+        <button type="button" data-close-modal aria-label="Cerrar ventana" class="modal-close">✕</button>
       </div>
 
-      <!-- Selector de categoría / consola -->
-      <div class="mb-4">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">1. Elegí equipo o categoría</div>
-        <div id="console-pills" class="flex flex-wrap gap-1.5">
-          <button type="button" data-console="PS5" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">PS5</button>
-          <button type="button" data-console="PS4" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">PS4</button>
-          <button type="button" data-console="PS3" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">PS3</button>
-          <button type="button" data-console="PS2" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">PS2</button>
-          <button type="button" data-console="PS1" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">PS1</button>
-          <button type="button" data-console="PSP" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">PSP</button>
-          <button type="button" data-console="Wii" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Wii</button>
-          <button type="button" data-console="Xbox 360" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Xbox 360</button>
-          <button type="button" data-console="Xbox" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Xbox</button>
-          <button type="button" data-console="Joysticks" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Joysticks</button>
-          <button type="button" data-console="3D / Otros" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">3D / Otros</button>
-        </div>
+      <div class="step-label">1. Elegí equipo o categoría</div>
+      <div id="console-pills" class="console-pills">
+        <button type="button" data-console="PS5" class="console-pill">PS5</button>
+        <button type="button" data-console="PS4" class="console-pill">PS4</button>
+        <button type="button" data-console="PS3" class="console-pill">PS3</button>
+        <button type="button" data-console="PS2" class="console-pill">PS2</button>
+        <button type="button" data-console="PS1" class="console-pill">PS1</button>
+        <button type="button" data-console="PSP" class="console-pill">PSP</button>
+        <button type="button" data-console="Wii" class="console-pill">Wii</button>
+        <button type="button" data-console="Xbox 360" class="console-pill">Xbox 360</button>
+        <button type="button" data-console="Xbox" class="console-pill">Xbox</button>
+        <button type="button" data-console="Joysticks" class="console-pill">Joysticks</button>
+        <button type="button" data-console="3D / Otros" class="console-pill">3D / Otros</button>
       </div>
 
-      <!-- Lista de servicios -->
-      <div class="flex items-center justify-between gap-2 mb-2">
-        <span id="services-section-label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">2. Áreas del taller (tocá un equipo arriba)</span>
-      </div>
-      <div id="services-list" class="flex flex-col gap-2 mb-4"></div>
+      <div id="services-section-label" class="step-label">2. Áreas del taller (elegí un equipo arriba)</div>
+      <div id="services-list" class="services-list"></div>
 
-      <div class="flex flex-col gap-2 pt-1">
-        <a id="services-other-wa" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-bold text-sm text-center hover:brightness-110 transition">
+      <div class="modal-actions">
+        <a id="services-other-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary-wa">
           Consultar otra falla por WhatsApp
         </a>
-        <button type="button" data-close-modal="services-modal" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-sm font-medium transition">
-          Cerrar
-        </button>
+        <button type="button" data-close-modal class="btn-secondary">Cerrar</button>
       </div>
     </div>
   </div>
 
   <!-- Modal 2: Catálogo de Juegos y Packs -->
-  <div id="catalog-modal" class="modal-shell fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 pt-4 pb-6 sm:p-4 overflow-y-auto bg-black/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="catalog-heading">
-    <div class="modal-card w-full max-w-sm rounded-3xl bg-[#0d1322]/98 border border-amber-400/40 shadow-[0_0_45px_rgba(245,158,11,0.2)] p-5 sm:p-6 text-center">
-      <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center mx-auto mb-3.5 text-amber-300">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="2" y="6" width="20" height="12" rx="6" />
-          <path d="M6 12h4m-2-2v4M15 13h.01M18 11h.01" />
-        </svg>
+  <div id="catalog-modal" class="modal-shell modal-shell--center" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="catalog-heading">
+    <div class="modal-card modal-card--sm modal-card--amber">
+      <div class="modal-head modal-head--center">
+        <div class="modal-hero-icon icon-catalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="6" />
+            <path d="M6 12h4m-2-2v4M15 13h.01M18 11h.01" />
+          </svg>
+        </div>
+        <button type="button" data-close-modal aria-label="Cerrar ventana" class="modal-close">✕</button>
       </div>
-      <h2 id="catalog-heading" class="font-display text-lg font-bold text-white mb-2">Catálogo de Juegos y Packs</h2>
-      <p class="text-sm text-slate-300 leading-relaxed mb-4">
+
+      <h2 id="catalog-heading" class="font-display modal-title">Catálogo de Juegos y Packs</h2>
+      <p class="modal-sub modal-sub--lg">
         Estamos renovando el catálogo web. Elegí tu consola y te pasamos el listado actualizado al instante por WhatsApp:
       </p>
 
-      <div id="catalog-consoles" class="grid grid-cols-2 gap-2 mb-5"></div>
+      <div id="catalog-consoles" class="catalog-grid"></div>
 
-      <div class="flex flex-col gap-2">
-        <a id="catalog-wa" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-bold text-sm hover:brightness-110 transition">
+      <div class="modal-actions">
+        <a id="catalog-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary-wa">
           Consultar por WhatsApp
         </a>
-        <button type="button" data-close-modal="catalog-modal" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-sm font-medium transition">
-          Cerrar
-        </button>
+        <button type="button" data-close-modal class="btn-secondary">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Código QR -->
+  <div id="qr-modal" class="modal-shell modal-shell--center" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="qr-heading">
+    <div class="modal-card modal-card--sm modal-card--cyan">
+      <div class="modal-head modal-head--center">
+        <span class="badge badge-purple" style="background:rgba(0,240,255,0.12);color:#a5f3fc;border-color:rgba(0,240,255,0.4);">ESCANEAR</span>
+        <button type="button" data-close-modal aria-label="Cerrar ventana" class="modal-close">✕</button>
+      </div>
+
+      <h2 id="qr-heading" class="font-display modal-title">ChipeadorOnline QR</h2>
+      <p class="modal-sub" style="margin-bottom: 14px;">Escaneá con la cámara del celular para abrir todos los links.</p>
+
+      <div class="qr-frame">
+        <img id="qr-image" class="qr-img" alt="Código QR de ChipeadorOnline" />
+        <div id="qr-fallback" class="qr-fallback" style="display:none;">No se pudo cargar la imagen del QR sin conexión.</div>
+      </div>
+      <p id="qr-url-label" class="qr-url"></p>
+
+      <div class="modal-actions">
+        <button id="qr-copy-btn" type="button" class="btn-primary-wa">Copiar enlace</button>
+        <button type="button" data-close-modal class="btn-secondary">Cerrar</button>
       </div>
     </div>
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="toast-pill fixed bottom-5 left-1/2 z-50 px-4 py-2 rounded-full bg-[#0d1322]/95 border border-cyan-400/50 text-cyan-200 text-xs font-semibold shadow-[0_0_24px_rgba(0,240,255,0.28)]" role="status" aria-live="polite">
-    ¡Link copiado!
-  </div>
+  <div id="toast" class="toast-pill" role="status" aria-live="polite">¡Link copiado!</div>
 
   <script>
     const CONFIG = {
+      siteUrl: "https://chipeadoronline.github.io/chipeadoronline-links/",
+      logoUrl: "", // Opcional: poné "logo.png" cuando subas tu logo al repo
       whatsappNumber: "5491156598444",
       whatsappMessage: "Hola! Te escribo desde la página de ChipeadorOnline.",
       googleReviewUrl: "https://g.page/r/Cdlf3uReb23aEB0/review",
@@ -632,286 +1274,304 @@
       tiktokUrl: "https://www.tiktok.com/@chipeadoronline",
       instagramUrl: "https://www.instagram.com/chipeadoronline_ok/",
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sarandi+Avellaneda+Buenos+Aires+Argentina",
-      catalogConsoles: ["PS1", "PS2", "PS3", "PS4", "PS5", "PSP", "Wii", "Xbox", "Xbox 360 RGH"]
+      catalogConsoles: ["PS1", "PS2", "PS3", "PS4", "PS5", "PSP", "Wii", "Xbox", "Xbox 360 RGH"],
+      faqs: [
+        {
+          q: "¿Cómo pido turno o presupuesto?",
+          a: "Tocá tu equipo en «Servicios de Taller» o escribinos directo por WhatsApp contándonos qué consola tenés y qué falla presenta."
+        },
+        {
+          q: "¿Qué incluye el mantenimiento térmico?",
+          a: "En PS5 trabajamos con metal líquido. En PS3 y PS4 podés elegir pasta térmica común gris o Arctic MX-4 (en PS4 también recomendamos el combo con cambio de pads térmicos en memorias)."
+        },
+        {
+          q: "¿Dónde está el taller?",
+          a: "Estamos en Sarandí, Avellaneda (Buenos Aires). Al coordinar tu turno por WhatsApp te pasamos la dirección exacta."
+        }
+        // Podés agregar otra pregunta acá (ej: horarios o medios de pago reales)
+      ]
     };
 
     const SERVICES_BY_CATEGORY = {
       "": [
         {
           title: "Mantenimiento Térmico",
-          desc: "PS5: Metal líquido • PS3/PS4: Pasta común o MX-4 (+ pads térmicos en PS4)",
-          accent: "text-cyan-300"
+          desc: "Elegí tu consola arriba: PS5 (metal líquido) • PS3/PS4 (pasta común, MX-4 o pads)",
+          accent: "txt-cyan",
+          action: "guide"
         },
         {
           title: "Micro-soldadura y Puertos HDMI",
           desc: "PS4, PS5 y Xbox One/Series — HDMI, IC de video, pistas y cortos",
-          accent: "text-purple-300"
+          accent: "txt-purple"
         },
         {
           title: "Destrabes, Flasheo y Carga de Juegos",
           desc: "PS1, PS2 (OPL), PS3 (HEN/CFW), PS4, PSP, Wii y Xbox 360 RGH",
-          accent: "text-amber-300"
+          accent: "txt-amber"
         },
         {
           title: "Reparación de Joysticks",
           desc: "Drift de analógicos, botones, flex, gatillos y carga USB",
-          accent: "text-emerald-300"
+          accent: "txt-emerald",
+          jumpTo: "Joysticks"
         },
         {
           title: "Accesorios e Impresión 3D",
           desc: "Soportes de pared para consolas, stands y repuestos a medida",
-          accent: "text-fuchsia-300"
+          accent: "txt-fuchsia",
+          jumpTo: "3D / Otros"
         }
       ],
       "PS5": [
         {
           title: "Limpieza Profunda y Metal Líquido",
           desc: "Limpieza de cooler/disipador y mantenimiento de metal líquido",
-          accent: "text-cyan-300",
+          accent: "txt-cyan",
           badge: "PS5"
         },
         {
           title: "Cambio de Puerto HDMI / Micro-soldadura",
           desc: "Sin imagen, pines rotos, IC de video o fallas en placa",
-          accent: "text-purple-300"
+          accent: "txt-purple"
         },
         {
           title: "Fuente / No enciende / Se apaga",
           desc: "Diagnóstico de fuente interna, cortos o apagado repentino",
-          accent: "text-amber-300"
+          accent: "txt-amber"
         },
         {
           title: "Lector de Discos",
           desc: "No toma o no lee discos, ruidos o traba mecánica",
-          accent: "text-emerald-300"
+          accent: "txt-emerald"
         }
       ],
       "PS4": [
         {
           title: "Limpieza + Pasta MX-4 + Pads Térmicos",
           desc: "Combo completo: pasta Arctic MX-4 + reemplazo de pads en memorias",
-          accent: "text-cyan-300",
+          accent: "txt-cyan",
           badge: "RECOMENDADO"
         },
         {
           title: "Limpieza + Pasta Térmica Arctic MX-4",
           desc: "Limpieza interna completa con pasta térmica de alto rendimiento",
-          accent: "text-cyan-300"
+          accent: "txt-cyan"
         },
         {
           title: "Limpieza + Pasta Térmica Común (Gris)",
           desc: "Limpieza interna completa y cambio de pasta estándar",
-          accent: "text-slate-300"
+          accent: "txt-slate"
         },
         {
           title: "Cambio de Puerto HDMI / IC de Video",
           desc: "Luz blanca sin imagen, pines dañados o falla en placa",
-          accent: "text-purple-300"
+          accent: "txt-purple"
         },
         {
           title: "Disco / Sistema / Reinstalación",
           desc: "Cambio a SSD/HDD, errores de sistema o consola lenta",
-          accent: "text-emerald-300"
+          accent: "txt-emerald"
         },
         {
           title: "Lector de Discos / Fuente",
           desc: "No lee o expulsa discos, o fallas de encendido",
-          accent: "text-amber-300"
+          accent: "txt-amber"
         },
         {
           title: "Flasheo HEN y Carga de Juegos",
           desc: "Destrabe y packs (sujeto a versión de firmware compatible)",
-          accent: "text-fuchsia-300"
+          accent: "txt-fuchsia"
         }
       ],
       "PS3": [
         {
           title: "Limpieza + Pasta Térmica Arctic MX-4",
           desc: "Limpieza interna completa con pasta térmica de mejor calidad",
-          accent: "text-cyan-300",
+          accent: "txt-cyan",
           badge: "RECOMENDADO"
         },
         {
           title: "Limpieza + Pasta Térmica Común (Gris)",
           desc: "Limpieza interna completa y cambio de pasta estándar",
-          accent: "text-slate-300"
+          accent: "txt-slate"
         },
         {
           title: "Flasheo HEN / CFW + Juegos",
           desc: "Instalación, tiendas, actualización y carga de juegos",
-          accent: "text-amber-300"
+          accent: "txt-amber"
         },
         {
           title: "Puerto HDMI / Video / Fuente",
           desc: "Sin imagen por HDMI, cambio de puerto o fallas de encendido",
-          accent: "text-purple-300"
+          accent: "txt-purple"
         },
         {
           title: "Cambio de Disco / Lector",
           desc: "Ampliación de almacenamiento o reparación de lente",
-          accent: "text-emerald-300"
+          accent: "txt-emerald"
         }
       ],
       "PS2": [
         {
           title: "OPL / FreeMcBoot / Juegos por USB",
           desc: "Configuración para jugar desde pendrive o disco sin usar lente",
-          accent: "text-amber-300",
+          accent: "txt-amber",
           badge: "RECOMENDADO"
         },
         {
           title: "Limpieza Interna y Mantenimiento",
           desc: "Limpieza de placa, cooler y revisión térmica",
-          accent: "text-cyan-300"
+          accent: "txt-cyan"
         },
         {
           title: "Reparación / Calibración de Lector",
           desc: "No lee discos, cambio de lente o flex de lectura",
-          accent: "text-purple-300"
+          accent: "txt-purple"
         },
         {
           title: "Chip Matrix / Fuente / Puertos",
           desc: "Fallas de encendido, puertos de joystick o Memory Card",
-          accent: "text-emerald-300"
+          accent: "txt-emerald"
         }
       ],
       "PS1": [
         {
           title: "Reparación / Calibración de Lector",
           desc: "No lee discos, salta cinemáticas o reemplazo de lente",
-          accent: "text-purple-300"
+          accent: "txt-purple"
         },
         {
           title: "Limpieza Interna y Mantenimiento",
           desc: "Limpieza general, revisión de fuente y conectores",
-          accent: "text-cyan-300"
+          accent: "txt-cyan"
         },
         {
           title: "Chipeo / Video AV / Puertos",
           desc: "Lectura de copias, salida de audio/video o puertos de mando",
-          accent: "text-amber-300"
+          accent: "txt-amber"
         }
       ],
       "PSP": [
         {
           title: "Flasheo (CFW) y Carga de Juegos",
           desc: "Liberación del sistema y carga de juegos en Memory Stick / SD",
-          accent: "text-amber-300",
+          accent: "txt-amber",
           badge: "RECOMENDADO"
         },
         {
           title: "Reparación de Analógico / Botones / Flex",
           desc: "Stick que se mueve solo, cruceta o botones sin respuesta",
-          accent: "text-emerald-300"
+          accent: "txt-emerald"
         },
         {
           title: "Pantalla / Batería / Pin de Carga",
           desc: "Cambio de display, batería nueva o ficha de carga",
-          accent: "text-purple-300"
+          accent: "txt-purple"
         },
         {
           title: "Limpieza Interna y Lector UMD",
           desc: "Limpieza completa de contactos, carcasa o unidad UMD",
-          accent: "text-cyan-300"
+          accent: "txt-cyan"
         }
       ],
       "Wii": [
         {
           title: "Flasheo (USB Loader) y Juegos",
           desc: "Configuración para jugar desde pendrive o disco externo",
-          accent: "text-amber-300",
+          accent: "txt-amber",
           badge: "RECOMENDADO"
         },
         {
           title: "Reparación de Lector / Mantenimiento",
           desc: "Limpieza interna y revisión de lectura de discos",
-          accent: "text-cyan-300"
+          accent: "txt-cyan"
         },
         {
           title: "Módulo Bluetooth / Wi-Fi / Video",
           desc: "Controles que no sincronizan, pantalla negra o salida de video",
-          accent: "text-purple-300"
+          accent: "txt-purple"
         }
       ],
       "Xbox 360": [
         {
           title: "Destrabe RGH + Aurora y Carga de Juegos",
           desc: "Instalación o actualización de RGH, Aurora y packs de juegos",
-          accent: "text-amber-300",
+          accent: "txt-amber",
           badge: "RGH"
         },
         {
           title: "Limpieza + Pasta Térmica (Común o MX-4)",
           desc: "Mantenimiento térmico completo y control de temperatura",
-          accent: "text-cyan-300"
+          accent: "txt-cyan"
         },
         {
           title: "Reparación de Lector / Fuente / Luz Roja",
           desc: "Bandeja trabada, diagnóstico de errores o fallas de encendido",
-          accent: "text-purple-300"
+          accent: "txt-purple"
         }
       ],
       "Xbox": [
         {
           title: "Limpieza Profunda + Pasta Térmica MX-4",
           desc: "Mantenimiento térmico y limpieza interna para Xbox One / Series",
-          accent: "text-cyan-300",
+          accent: "txt-cyan",
           badge: "RECOMENDADO"
         },
         {
           title: "Cambio de Puerto HDMI / Micro-soldadura",
           desc: "Sin señal de video, pines rotos o IC retimer",
-          accent: "text-purple-300"
+          accent: "txt-purple"
         },
         {
           title: "Disco / Sistema / Fuente",
           desc: "Error de sistema, reemplazo de almacenamiento o no enciende",
-          accent: "text-emerald-300"
+          accent: "txt-emerald"
         }
       ],
       "Joysticks": [
         {
           title: "Cambio de Analógicos / Solución Drift",
           desc: "El personaje o cámara se mueve solo (PS3, PS4, PS5, Xbox)",
-          accent: "text-emerald-300",
+          accent: "txt-emerald",
           badge: "MUY PEDIDO"
         },
         {
           title: "Cambio de Flex / Botones / Gatillos",
           desc: "Botones que no marcan, R1/L1/R2/L2 o gomas conductoras",
-          accent: "text-cyan-300"
+          accent: "txt-cyan"
         },
         {
           title: "Pin de Carga USB / Batería",
           desc: "No carga, ficha floja o reemplazo de batería",
-          accent: "text-purple-300"
+          accent: "txt-purple"
         },
         {
           title: "Limpieza Profunda de Control",
           desc: "Desarme completo, limpieza de placa y carcasa",
-          accent: "text-amber-300"
+          accent: "txt-amber"
         }
       ],
       "3D / Otros": [
         {
           title: "Soportes de Pared para Consolas",
           desc: "Impresión 3D resistente a medida (PS4, PS5, Xbox, etc.)",
-          accent: "text-fuchsia-300"
+          accent: "txt-fuchsia"
         },
         {
           title: "Bases y Stands para Joysticks / Auris",
           desc: "Organizadores gamer personalizados en impresión 3D",
-          accent: "text-cyan-300"
+          accent: "txt-cyan"
         },
         {
           title: "Piezas o Repuestos Impresos en 3D",
           desc: "Tapas, adaptadores y diseños personalizados",
-          accent: "text-purple-300"
+          accent: "txt-purple"
         },
         {
           title: "Otro Equipo o Falla Puntual",
           desc: "Consultá directo por WhatsApp por otro modelo o presupuesto",
-          accent: "text-emerald-300"
+          accent: "txt-emerald"
         }
       ]
     };
@@ -919,6 +1579,9 @@
     const cleanWa = CONFIG.whatsappNumber.replace(/\D/g, "");
     const buildWaUrl = (message) => `https://wa.me/${cleanWa}?text=${encodeURIComponent(message)}`;
     const defaultWaUrl = buildWaUrl(CONFIG.whatsappMessage);
+    const publicPageUrl = window.location.protocol.startsWith("http")
+      ? window.location.origin + window.location.pathname
+      : CONFIG.siteUrl;
 
     const applyExternalLink = (id, href) => {
       const el = document.getElementById(id);
@@ -941,18 +1604,59 @@
     applyExternalLink("soc-wa", defaultWaUrl);
     applyExternalLink("catalog-wa", buildWaUrl("Hola! Quiero consultar por el catálogo de juegos y packs."));
 
+    // Optional Logo Image with SVG fallback
+    if (CONFIG.logoUrl) {
+      const avatarBox = document.getElementById("avatar-box");
+      const fallbackSvg = document.getElementById("avatar-fallback-svg");
+      const img = document.createElement("img");
+      img.src = CONFIG.logoUrl;
+      img.alt = "Logo ChipeadorOnline";
+      img.className = "avatar-logo";
+      img.addEventListener("load", () => {
+        if (fallbackSvg) fallbackSvg.style.display = "none";
+      });
+      img.addEventListener("error", () => {
+        img.remove();
+      });
+      avatarBox.appendChild(img);
+    }
+
     // Dynamic year (never below 2026)
     const yearEl = document.getElementById("footer-year");
     if (yearEl) {
       yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
     }
 
+    // Render FAQ Accordion
+    const faqListEl = document.getElementById("faq-list");
+    CONFIG.faqs.forEach((item) => {
+      const details = document.createElement("details");
+      details.className = "faq-item";
+      details.innerHTML = `
+        <summary class="faq-summary">
+          <span>${item.q}</span>
+          <span class="faq-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="faq-answer">${item.a}</div>
+      `;
+      faqListEl.appendChild(details);
+    });
+
     // Services Modal State & Rendering
     let selectedConsole = "";
     const servicesListEl = document.getElementById("services-list");
     const servicesLabelEl = document.getElementById("services-section-label");
     const servicesOtherWaEl = document.getElementById("services-other-wa");
+    const consolePillsWrap = document.getElementById("console-pills");
     const consolePills = document.querySelectorAll("#console-pills .console-pill");
+
+    const setActiveConsole = (val) => {
+      selectedConsole = val;
+      consolePills.forEach((p) => {
+        p.classList.toggle("is-active", p.dataset.console === selectedConsole);
+      });
+      updateServiceLinks();
+    };
 
     const buildServiceWaMessage = (category, serviceTitle) => {
       if (!category) {
@@ -964,12 +1668,17 @@
       return `Hola! Te escribo desde ChipeadorOnline. Quiero pedir presupuesto para ${category}: ${serviceTitle}.`;
     };
 
+    const highlightConsoleGuide = () => {
+      consolePillsWrap.classList.add("pulse-guide");
+      setTimeout(() => consolePillsWrap.classList.remove("pulse-guide"), 1400);
+    };
+
     const updateServiceLinks = () => {
       const items = SERVICES_BY_CATEGORY[selectedConsole] || SERVICES_BY_CATEGORY[""];
 
       servicesLabelEl.textContent = selectedConsole
         ? `2. Reparaciones para ${selectedConsole} (tocá para consultar)`
-        : "2. Áreas del taller (elegí un equipo arriba para filtrar)";
+        : "2. Áreas del taller (elegí un equipo arriba)";
 
       servicesOtherWaEl.href = buildWaUrl(
         selectedConsole
@@ -979,23 +1688,42 @@
 
       servicesListEl.innerHTML = "";
       items.forEach((srv) => {
-        const msg = buildServiceWaMessage(selectedConsole, srv.title);
+        const badgeHtml = srv.badge ? `<span class="badge badge-cyan">${srv.badge}</span>` : "";
+
+        // If item switches category or guides user instead of leaving immediately
+        if (srv.jumpTo || srv.action === "guide") {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "service-row";
+          btn.innerHTML = `
+            <div style="min-width:0;">
+              <div class="service-row-title">${srv.title}${badgeHtml}</div>
+              <div class="service-row-desc">${srv.desc}</div>
+            </div>
+            <span class="service-row-action ${srv.accent}">${srv.jumpTo ? "Ver ›" : "Elegir ↑"}</span>
+          `;
+          btn.addEventListener("click", () => {
+            if (srv.jumpTo) {
+              setActiveConsole(srv.jumpTo);
+            } else {
+              highlightConsoleGuide();
+            }
+          });
+          servicesListEl.appendChild(btn);
+          return;
+        }
+
         const link = document.createElement("a");
-        link.href = buildWaUrl(msg);
+        link.href = buildWaUrl(buildServiceWaMessage(selectedConsole, srv.title));
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.className = "rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-cyan-400/50 px-3.5 py-2.5 flex items-center justify-between gap-3 transition group";
-
-        const badgeHtml = srv.badge
-          ? `<span class="ml-1.5 inline-block align-middle text-[9px] font-bold tracking-wider px-1.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-200 border border-cyan-400/40">${srv.badge}</span>`
-          : "";
-
+        link.className = "service-row";
         link.innerHTML = `
-          <div class="min-w-0">
-            <div class="text-sm font-semibold text-white leading-snug">${srv.title}${badgeHtml}</div>
-            <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">${srv.desc}</div>
+          <div style="min-width:0;">
+            <div class="service-row-title">${srv.title}${badgeHtml}</div>
+            <div class="service-row-desc">${srv.desc}</div>
           </div>
-          <span class="${srv.accent} text-xs font-bold shrink-0 group-hover:translate-x-0.5 transition-transform">WA ›</span>
+          <span class="service-row-action ${srv.accent}">WA ›</span>
         `;
         servicesListEl.appendChild(link);
       });
@@ -1004,11 +1732,7 @@
     consolePills.forEach((pill) => {
       pill.addEventListener("click", () => {
         const val = pill.dataset.console;
-        selectedConsole = selectedConsole === val ? "" : val;
-        consolePills.forEach((p) => {
-          p.classList.toggle("is-active", p.dataset.console === selectedConsole);
-        });
-        updateServiceLinks();
+        setActiveConsole(selectedConsole === val ? "" : val);
       });
     });
 
@@ -1022,9 +1746,21 @@
       link.href = buildWaUrl(`Hola! Quiero consultar por el catálogo de juegos y packs para ${name}.`);
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.className = `py-2.5 px-3 rounded-xl bg-white/5 hover:bg-amber-400/15 border border-white/15 hover:border-amber-300/60 text-sm font-semibold text-white transition ${isOddLast ? "col-span-2" : ""}`;
+      link.className = `catalog-btn${isOddLast ? " col-span-2" : ""}`;
       link.textContent = `Juegos ${name}`;
       catalogConsolesEl.appendChild(link);
+    });
+
+    // QR Modal Setup (lazy loaded on first open)
+    const qrImgEl = document.getElementById("qr-image");
+    const qrFallbackEl = document.getElementById("qr-fallback");
+    const qrUrlLabelEl = document.getElementById("qr-url-label");
+    let qrLoaded = false;
+
+    qrUrlLabelEl.textContent = publicPageUrl;
+    qrImgEl.addEventListener("error", () => {
+      qrImgEl.style.display = "none";
+      qrFallbackEl.style.display = "block";
     });
 
     // Accessible Modal Management
@@ -1034,6 +1770,10 @@
     const openModal = (modalId, triggerEl) => {
       const modal = document.getElementById(modalId);
       if (!modal) return;
+      if (modalId === "qr-modal" && !qrLoaded) {
+        qrImgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(publicPageUrl)}`;
+        qrLoaded = true;
+      }
       lastFocusedEl = triggerEl || document.activeElement;
       activeModal = modal;
       modal.scrollTop = 0;
@@ -1063,6 +1803,10 @@
       openModal("catalog-modal", e.currentTarget);
     });
 
+    document.getElementById("qr-btn").addEventListener("click", (e) => {
+      openModal("qr-modal", e.currentTarget);
+    });
+
     document.querySelectorAll("[data-close-modal]").forEach((btn) => {
       btn.addEventListener("click", closeModal);
     });
@@ -1077,7 +1821,7 @@
       if (e.key === "Escape" && activeModal) closeModal();
     });
 
-    // Share / Copy URL with Toast
+    // Toast + Clipboard + Share
     const toastEl = document.getElementById("toast");
     let toastTimer = null;
 
@@ -1088,11 +1832,22 @@
       toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2200);
     };
 
+    const copyPublicUrl = async () => {
+      try {
+        await navigator.clipboard.writeText(publicPageUrl);
+        showToast("¡Link copiado para compartir!");
+      } catch {
+        showToast("Copiá el link desde la barra del navegador");
+      }
+    };
+
+    document.getElementById("qr-copy-btn").addEventListener("click", copyPublicUrl);
+
     document.getElementById("share-btn").addEventListener("click", async () => {
       const shareData = {
         title: "ChipeadorOnline — Reparación de Consolas",
         text: "Reparación de consolas, micro-soldadura y accesorios 3D en Sarandí, Avellaneda.",
-        url: window.location.href
+        url: publicPageUrl
       };
 
       if (navigator.share) {
@@ -1104,12 +1859,7 @@
         }
       }
 
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        showToast("¡Link copiado para compartir!");
-      } catch {
-        showToast("Copiá el link desde la barra del navegador");
-      }
+      copyPublicUrl();
     });
   </script>
 </body>
