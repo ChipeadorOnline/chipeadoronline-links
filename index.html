@@ -272,7 +272,7 @@
       pointer-events: auto;
     }
     .modal-card {
-      transform: translateY(12px) scale(0.96);
+      transform: translateY(10px) scale(0.97);
       transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .modal-shell.is-open .modal-card {
@@ -540,25 +540,25 @@
     </footer>
   </main>
 
-  <!-- Modal 1: Servicios de Taller y Presupuestos -->
-  <div id="services-modal" class="modal-shell fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="services-heading">
-    <div class="modal-card w-full max-w-md max-h-[88vh] overflow-y-auto rounded-3xl bg-[#0d1322]/98 border border-purple-400/40 shadow-[0_0_50px_rgba(176,38,255,0.22)] p-5 sm:p-6">
+  <!-- Modal 1: Servicios de Taller y Presupuestos (Fijo arriba, crece solo hacia abajo) -->
+  <div id="services-modal" class="modal-shell fixed inset-0 z-50 flex items-start justify-center p-3 pt-4 pb-6 sm:p-4 sm:pt-10 sm:pb-10 overflow-y-auto bg-black/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="services-heading">
+    <div class="modal-card w-full max-w-md rounded-3xl bg-[#0d1322]/98 border border-purple-400/40 shadow-[0_0_50px_rgba(176,38,255,0.22)] p-5 sm:p-6">
       <div class="flex items-start justify-between gap-3 mb-3">
         <div>
           <span class="inline-block text-[10px] font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-purple-400/15 text-purple-200 border border-purple-400/35 mb-2">
             PRESUPUESTO RÁPIDO
           </span>
           <h2 id="services-heading" class="font-display text-lg font-bold text-white">Servicios de Taller</h2>
-          <p class="text-xs text-slate-300 mt-1">Elegí tu equipo y tocá el servicio para consultar directo por WhatsApp.</p>
+          <p class="text-xs text-slate-300 mt-1">Elegí la categoría para ver sus reparaciones específicas y consultar por WhatsApp.</p>
         </div>
         <button type="button" data-close-modal="services-modal" aria-label="Cerrar ventana" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 flex items-center justify-center text-slate-300 shrink-0">
           ✕
         </button>
       </div>
 
-      <!-- Selector de consola -->
+      <!-- Selector de categoría / consola -->
       <div class="mb-4">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">1. Seleccioná tu equipo (opcional)</div>
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">1. Elegí equipo o categoría</div>
         <div id="console-pills" class="flex flex-wrap gap-1.5">
           <button type="button" data-console="PS5" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">PS5</button>
           <button type="button" data-console="PS4" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">PS4</button>
@@ -567,15 +567,17 @@
           <button type="button" data-console="PS1" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">PS1</button>
           <button type="button" data-console="PSP" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">PSP</button>
           <button type="button" data-console="Wii" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Wii</button>
-          <button type="button" data-console="Xbox 360 RGH" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Xbox 360</button>
+          <button type="button" data-console="Xbox 360" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Xbox 360</button>
           <button type="button" data-console="Xbox" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Xbox</button>
-          <button type="button" data-console="Joystick" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Joystick</button>
-          <button type="button" data-console="Otro" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Otro / 3D</button>
+          <button type="button" data-console="Joysticks" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Joysticks</button>
+          <button type="button" data-console="3D / Otros" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">3D / Otros</button>
         </div>
       </div>
 
       <!-- Lista de servicios -->
-      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">2. Tocá el servicio para consultar</div>
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span id="services-section-label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">2. Áreas del taller (tocá un equipo arriba)</span>
+      </div>
       <div id="services-list" class="flex flex-col gap-2 mb-4"></div>
 
       <div class="flex flex-col gap-2 pt-1">
@@ -590,8 +592,8 @@
   </div>
 
   <!-- Modal 2: Catálogo de Juegos y Packs -->
-  <div id="catalog-modal" class="modal-shell fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="catalog-heading">
-    <div class="modal-card w-full max-w-sm max-h-[88vh] overflow-y-auto rounded-3xl bg-[#0d1322]/98 border border-amber-400/40 shadow-[0_0_45px_rgba(245,158,11,0.2)] p-5 sm:p-6 text-center">
+  <div id="catalog-modal" class="modal-shell fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 pt-4 pb-6 sm:p-4 overflow-y-auto bg-black/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="catalog-heading">
+    <div class="modal-card w-full max-w-sm rounded-3xl bg-[#0d1322]/98 border border-amber-400/40 shadow-[0_0_45px_rgba(245,158,11,0.2)] p-5 sm:p-6 text-center">
       <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center mx-auto mb-3.5 text-amber-300">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <rect x="2" y="6" width="20" height="12" rx="6" />
@@ -633,6 +635,287 @@
       catalogConsoles: ["PS1", "PS2", "PS3", "PS4", "PS5", "PSP", "Wii", "Xbox", "Xbox 360 RGH"]
     };
 
+    const SERVICES_BY_CATEGORY = {
+      "": [
+        {
+          title: "Mantenimiento Térmico",
+          desc: "PS5: Metal líquido • PS3/PS4: Pasta común o MX-4 (+ pads térmicos en PS4)",
+          accent: "text-cyan-300"
+        },
+        {
+          title: "Micro-soldadura y Puertos HDMI",
+          desc: "PS4, PS5 y Xbox One/Series — HDMI, IC de video, pistas y cortos",
+          accent: "text-purple-300"
+        },
+        {
+          title: "Destrabes, Flasheo y Carga de Juegos",
+          desc: "PS1, PS2 (OPL), PS3 (HEN/CFW), PS4, PSP, Wii y Xbox 360 RGH",
+          accent: "text-amber-300"
+        },
+        {
+          title: "Reparación de Joysticks",
+          desc: "Drift de analógicos, botones, flex, gatillos y carga USB",
+          accent: "text-emerald-300"
+        },
+        {
+          title: "Accesorios e Impresión 3D",
+          desc: "Soportes de pared para consolas, stands y repuestos a medida",
+          accent: "text-fuchsia-300"
+        }
+      ],
+      "PS5": [
+        {
+          title: "Limpieza Profunda y Metal Líquido",
+          desc: "Limpieza de cooler/disipador y mantenimiento de metal líquido",
+          accent: "text-cyan-300",
+          badge: "PS5"
+        },
+        {
+          title: "Cambio de Puerto HDMI / Micro-soldadura",
+          desc: "Sin imagen, pines rotos, IC de video o fallas en placa",
+          accent: "text-purple-300"
+        },
+        {
+          title: "Fuente / No enciende / Se apaga",
+          desc: "Diagnóstico de fuente interna, cortos o apagado repentino",
+          accent: "text-amber-300"
+        },
+        {
+          title: "Lector de Discos",
+          desc: "No toma o no lee discos, ruidos o traba mecánica",
+          accent: "text-emerald-300"
+        }
+      ],
+      "PS4": [
+        {
+          title: "Limpieza + Pasta MX-4 + Pads Térmicos",
+          desc: "Combo completo: pasta Arctic MX-4 + reemplazo de pads en memorias",
+          accent: "text-cyan-300",
+          badge: "RECOMENDADO"
+        },
+        {
+          title: "Limpieza + Pasta Térmica Arctic MX-4",
+          desc: "Limpieza interna completa con pasta térmica de alto rendimiento",
+          accent: "text-cyan-300"
+        },
+        {
+          title: "Limpieza + Pasta Térmica Común (Gris)",
+          desc: "Limpieza interna completa y cambio de pasta estándar",
+          accent: "text-slate-300"
+        },
+        {
+          title: "Cambio de Puerto HDMI / IC de Video",
+          desc: "Luz blanca sin imagen, pines dañados o falla en placa",
+          accent: "text-purple-300"
+        },
+        {
+          title: "Disco / Sistema / Reinstalación",
+          desc: "Cambio a SSD/HDD, errores de sistema o consola lenta",
+          accent: "text-emerald-300"
+        },
+        {
+          title: "Lector de Discos / Fuente",
+          desc: "No lee o expulsa discos, o fallas de encendido",
+          accent: "text-amber-300"
+        },
+        {
+          title: "Flasheo HEN y Carga de Juegos",
+          desc: "Destrabe y packs (sujeto a versión de firmware compatible)",
+          accent: "text-fuchsia-300"
+        }
+      ],
+      "PS3": [
+        {
+          title: "Limpieza + Pasta Térmica Arctic MX-4",
+          desc: "Limpieza interna completa con pasta térmica de mejor calidad",
+          accent: "text-cyan-300",
+          badge: "RECOMENDADO"
+        },
+        {
+          title: "Limpieza + Pasta Térmica Común (Gris)",
+          desc: "Limpieza interna completa y cambio de pasta estándar",
+          accent: "text-slate-300"
+        },
+        {
+          title: "Flasheo HEN / CFW + Juegos",
+          desc: "Instalación, tiendas, actualización y carga de juegos",
+          accent: "text-amber-300"
+        },
+        {
+          title: "Puerto HDMI / Video / Fuente",
+          desc: "Sin imagen por HDMI, cambio de puerto o fallas de encendido",
+          accent: "text-purple-300"
+        },
+        {
+          title: "Cambio de Disco / Lector",
+          desc: "Ampliación de almacenamiento o reparación de lente",
+          accent: "text-emerald-300"
+        }
+      ],
+      "PS2": [
+        {
+          title: "OPL / FreeMcBoot / Juegos por USB",
+          desc: "Configuración para jugar desde pendrive o disco sin usar lente",
+          accent: "text-amber-300",
+          badge: "RECOMENDADO"
+        },
+        {
+          title: "Limpieza Interna y Mantenimiento",
+          desc: "Limpieza de placa, cooler y revisión térmica",
+          accent: "text-cyan-300"
+        },
+        {
+          title: "Reparación / Calibración de Lector",
+          desc: "No lee discos, cambio de lente o flex de lectura",
+          accent: "text-purple-300"
+        },
+        {
+          title: "Chip Matrix / Fuente / Puertos",
+          desc: "Fallas de encendido, puertos de joystick o Memory Card",
+          accent: "text-emerald-300"
+        }
+      ],
+      "PS1": [
+        {
+          title: "Reparación / Calibración de Lector",
+          desc: "No lee discos, salta cinemáticas o reemplazo de lente",
+          accent: "text-purple-300"
+        },
+        {
+          title: "Limpieza Interna y Mantenimiento",
+          desc: "Limpieza general, revisión de fuente y conectores",
+          accent: "text-cyan-300"
+        },
+        {
+          title: "Chipeo / Video AV / Puertos",
+          desc: "Lectura de copias, salida de audio/video o puertos de mando",
+          accent: "text-amber-300"
+        }
+      ],
+      "PSP": [
+        {
+          title: "Flasheo (CFW) y Carga de Juegos",
+          desc: "Liberación del sistema y carga de juegos en Memory Stick / SD",
+          accent: "text-amber-300",
+          badge: "RECOMENDADO"
+        },
+        {
+          title: "Reparación de Analógico / Botones / Flex",
+          desc: "Stick que se mueve solo, cruceta o botones sin respuesta",
+          accent: "text-emerald-300"
+        },
+        {
+          title: "Pantalla / Batería / Pin de Carga",
+          desc: "Cambio de display, batería nueva o ficha de carga",
+          accent: "text-purple-300"
+        },
+        {
+          title: "Limpieza Interna y Lector UMD",
+          desc: "Limpieza completa de contactos, carcasa o unidad UMD",
+          accent: "text-cyan-300"
+        }
+      ],
+      "Wii": [
+        {
+          title: "Flasheo (USB Loader) y Juegos",
+          desc: "Configuración para jugar desde pendrive o disco externo",
+          accent: "text-amber-300",
+          badge: "RECOMENDADO"
+        },
+        {
+          title: "Reparación de Lector / Mantenimiento",
+          desc: "Limpieza interna y revisión de lectura de discos",
+          accent: "text-cyan-300"
+        },
+        {
+          title: "Módulo Bluetooth / Wi-Fi / Video",
+          desc: "Controles que no sincronizan, pantalla negra o salida de video",
+          accent: "text-purple-300"
+        }
+      ],
+      "Xbox 360": [
+        {
+          title: "Destrabe RGH + Aurora y Carga de Juegos",
+          desc: "Instalación o actualización de RGH, Aurora y packs de juegos",
+          accent: "text-amber-300",
+          badge: "RGH"
+        },
+        {
+          title: "Limpieza + Pasta Térmica (Común o MX-4)",
+          desc: "Mantenimiento térmico completo y control de temperatura",
+          accent: "text-cyan-300"
+        },
+        {
+          title: "Reparación de Lector / Fuente / Luz Roja",
+          desc: "Bandeja trabada, diagnóstico de errores o fallas de encendido",
+          accent: "text-purple-300"
+        }
+      ],
+      "Xbox": [
+        {
+          title: "Limpieza Profunda + Pasta Térmica MX-4",
+          desc: "Mantenimiento térmico y limpieza interna para Xbox One / Series",
+          accent: "text-cyan-300",
+          badge: "RECOMENDADO"
+        },
+        {
+          title: "Cambio de Puerto HDMI / Micro-soldadura",
+          desc: "Sin señal de video, pines rotos o IC retimer",
+          accent: "text-purple-300"
+        },
+        {
+          title: "Disco / Sistema / Fuente",
+          desc: "Error de sistema, reemplazo de almacenamiento o no enciende",
+          accent: "text-emerald-300"
+        }
+      ],
+      "Joysticks": [
+        {
+          title: "Cambio de Analógicos / Solución Drift",
+          desc: "El personaje o cámara se mueve solo (PS3, PS4, PS5, Xbox)",
+          accent: "text-emerald-300",
+          badge: "MUY PEDIDO"
+        },
+        {
+          title: "Cambio de Flex / Botones / Gatillos",
+          desc: "Botones que no marcan, R1/L1/R2/L2 o gomas conductoras",
+          accent: "text-cyan-300"
+        },
+        {
+          title: "Pin de Carga USB / Batería",
+          desc: "No carga, ficha floja o reemplazo de batería",
+          accent: "text-purple-300"
+        },
+        {
+          title: "Limpieza Profunda de Control",
+          desc: "Desarme completo, limpieza de placa y carcasa",
+          accent: "text-amber-300"
+        }
+      ],
+      "3D / Otros": [
+        {
+          title: "Soportes de Pared para Consolas",
+          desc: "Impresión 3D resistente a medida (PS4, PS5, Xbox, etc.)",
+          accent: "text-fuchsia-300"
+        },
+        {
+          title: "Bases y Stands para Joysticks / Auris",
+          desc: "Organizadores gamer personalizados en impresión 3D",
+          accent: "text-cyan-300"
+        },
+        {
+          title: "Piezas o Repuestos Impresos en 3D",
+          desc: "Tapas, adaptadores y diseños personalizados",
+          accent: "text-purple-300"
+        },
+        {
+          title: "Otro Equipo o Falla Puntual",
+          desc: "Consultá directo por WhatsApp por otro modelo o presupuesto",
+          accent: "text-emerald-300"
+        }
+      ]
+    };
+
     const cleanWa = CONFIG.whatsappNumber.replace(/\D/g, "");
     const buildWaUrl = (message) => `https://wa.me/${cleanWa}?text=${encodeURIComponent(message)}`;
     const defaultWaUrl = buildWaUrl(CONFIG.whatsappMessage);
@@ -664,139 +947,39 @@
       yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
     }
 
-    // Dynamic Services by Selected Console
-    const getServicesForConsole = (consoleName) => {
-      const baseMicro = {
-        title: "Micro-soldadura y Puerto HDMI",
-        desc: "Cambio de HDMI, IC de video, pistas y fallas de placa",
-        accent: "text-purple-300"
-      };
-      const baseJoysticks = {
-        title: "Reparación de Joysticks",
-        desc: "Drift de analógicos, botones, flex y puerto de carga",
-        accent: "text-emerald-300"
-      };
-      const baseFlasheo = {
-        title: "Flasheo, HEN, RGH y Software",
-        desc: "Instalación, destrabe, actualización y optimización",
-        accent: "text-amber-300"
-      };
-      const base3D = {
-        title: "Accesorios e Impresión 3D",
-        desc: "Soportes de pared, stands para joysticks y piezas a medida",
-        accent: "text-fuchsia-300"
-      };
-
-      if (consoleName === "PS5") {
-        return [
-          {
-            title: "Limpieza Profunda y Metal Líquido",
-            desc: "Limpieza interna completa + mantenimiento de metal líquido (no lleva pasta)",
-            accent: "text-cyan-300",
-            badge: "PS5"
-          },
-          baseMicro,
-          baseJoysticks,
-          base3D
-        ];
-      }
-
-      if (consoleName === "PS4") {
-        return [
-          {
-            title: "Limpieza + Pasta MX-4 + Pads Térmicos",
-            desc: "Combo completo: pasta Arctic MX-4 + reemplazo de pads en memorias",
-            accent: "text-cyan-300",
-            badge: "RECOMENDADO"
-          },
-          {
-            title: "Limpieza + Pasta Térmica Arctic MX-4",
-            desc: "Limpieza interna completa con pasta térmica de mayor rendimiento",
-            accent: "text-cyan-300"
-          },
-          {
-            title: "Limpieza + Pasta Térmica Común (Gris)",
-            desc: "Limpieza interna completa y cambio de pasta estándar",
-            accent: "text-slate-300"
-          },
-          baseMicro,
-          baseJoysticks,
-          baseFlasheo,
-          base3D
-        ];
-      }
-
-      if (consoleName === "PS3") {
-        return [
-          {
-            title: "Limpieza + Pasta Térmica Arctic MX-4",
-            desc: "Limpieza interna completa con pasta térmica de mayor calidad",
-            accent: "text-cyan-300",
-            badge: "RECOMENDADO"
-          },
-          {
-            title: "Limpieza + Pasta Térmica Común (Gris)",
-            desc: "Limpieza interna completa y cambio de pasta estándar",
-            accent: "text-slate-300"
-          },
-          baseMicro,
-          baseJoysticks,
-          baseFlasheo,
-          base3D
-        ];
-      }
-
-      if (consoleName === "Joystick") {
-        return [baseJoysticks, base3D, baseMicro];
-      }
-
-      if (consoleName === "Otro") {
-        return [base3D, baseMicro, baseJoysticks];
-      }
-
-      if (consoleName) {
-        return [
-          {
-            title: "Limpieza y Mantenimiento Térmico",
-            desc: "Limpieza interna completa y cambio de pasta térmica (común o MX-4)",
-            accent: "text-cyan-300"
-          },
-          baseMicro,
-          baseJoysticks,
-          baseFlasheo,
-          base3D
-        ];
-      }
-
-      // Vista general sin consola elegida
-      return [
-        {
-          title: "Limpieza y Mantenimiento Térmico",
-          desc: "PS5: Metal líquido • PS3/PS4: Pasta común o MX-4 (+ pads térmicos en PS4)",
-          accent: "text-cyan-300"
-        },
-        baseMicro,
-        baseJoysticks,
-        baseFlasheo,
-        base3D
-      ];
-    };
-
     // Services Modal State & Rendering
     let selectedConsole = "";
     const servicesListEl = document.getElementById("services-list");
+    const servicesLabelEl = document.getElementById("services-section-label");
     const servicesOtherWaEl = document.getElementById("services-other-wa");
     const consolePills = document.querySelectorAll("#console-pills .console-pill");
 
+    const buildServiceWaMessage = (category, serviceTitle) => {
+      if (!category) {
+        return `Hola! Te escribo desde ChipeadorOnline. Quiero consultar por: ${serviceTitle}.`;
+      }
+      if (category === "3D / Otros") {
+        return `Hola! Te escribo desde ChipeadorOnline. Quiero consultar por Accesorios 3D / Otros: ${serviceTitle}.`;
+      }
+      return `Hola! Te escribo desde ChipeadorOnline. Quiero pedir presupuesto para ${category}: ${serviceTitle}.`;
+    };
+
     const updateServiceLinks = () => {
-      const prefix = selectedConsole ? ` para ${selectedConsole}` : "";
+      const items = SERVICES_BY_CATEGORY[selectedConsole] || SERVICES_BY_CATEGORY[""];
+
+      servicesLabelEl.textContent = selectedConsole
+        ? `2. Reparaciones para ${selectedConsole} (tocá para consultar)`
+        : "2. Áreas del taller (elegí un equipo arriba para filtrar)";
+
       servicesOtherWaEl.href = buildWaUrl(
-        `Hola! Te escribo desde ChipeadorOnline. Quiero consultar por una reparación${prefix}.`
+        selectedConsole
+          ? `Hola! Te escribo desde ChipeadorOnline. Quiero consultar por otra falla en ${selectedConsole}.`
+          : "Hola! Te escribo desde ChipeadorOnline. Quiero consultar por una reparación."
       );
 
       servicesListEl.innerHTML = "";
-      getServicesForConsole(selectedConsole).forEach((srv) => {
-        const msg = `Hola! Te escribo desde ChipeadorOnline. Quiero pedir presupuesto${prefix}: ${srv.title}.`;
+      items.forEach((srv) => {
+        const msg = buildServiceWaMessage(selectedConsole, srv.title);
         const link = document.createElement("a");
         link.href = buildWaUrl(msg);
         link.target = "_blank";
@@ -853,6 +1036,7 @@
       if (!modal) return;
       lastFocusedEl = triggerEl || document.activeElement;
       activeModal = modal;
+      modal.scrollTop = 0;
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
