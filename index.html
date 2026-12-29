@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChipeadorOnline — Reparación de Consolas y Micro-soldadura</title>
-  <meta name="description" content="ChipeadorOnline en Sarandí, Avellaneda. Reparación de consolas PS1, PS2, PS3, PS4, PS5, PSP, Wii, Xbox y Xbox 360 RGH. Micro-soldadura HDMI/IC, joysticks, flasheo y accesorios 3D." />
+  <meta name="description" content="ChipeadorOnline en Sarandí, Avellaneda. Reparación de consolas PS1, PS2, PS3, PS4, PS5, PSP, Wii, Xbox y Xbox 360 RGH. Micro-soldadura HDMI/IC, metal líquido PS5, pasta MX-4, pads térmicos, joysticks y accesorios 3D." />
   <meta name="theme-color" content="#07090f" />
 
   <!-- Open Graph / Vista previa al compartir -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_AR" />
   <meta property="og:title" content="ChipeadorOnline — Reparación de Consolas y Micro-soldadura" />
-  <meta property="og:description" content="Presupuestos, turnos, micro-soldadura, reparación de joysticks, flasheo y accesorios 3D en Sarandí, Avellaneda." />
+  <meta property="og:description" content="Presupuestos, turnos, micro-soldadura, mantenimiento térmico (metal líquido PS5 / MX-4 / pads), joysticks y accesorios 3D en Sarandí, Avellaneda." />
   <meta property="og:url" content="https://chipeadoronline.github.io/chipeadoronline-links/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="ChipeadorOnline — Reparación de Consolas y Micro-soldadura" />
@@ -630,33 +630,6 @@
       tiktokUrl: "https://www.tiktok.com/@chipeadoronline",
       instagramUrl: "https://www.instagram.com/chipeadoronline_ok/",
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sarandi+Avellaneda+Buenos+Aires+Argentina",
-      services: [
-        {
-          title: "Limpieza Profunda y Pasta Térmica",
-          desc: "Mantenimiento preventivo, control térmico y metal líquido",
-          accent: "text-cyan-300"
-        },
-        {
-          title: "Micro-soldadura y Puerto HDMI",
-          desc: "Cambio de HDMI, IC de video, pistas y fallas de placa",
-          accent: "text-purple-300"
-        },
-        {
-          title: "Reparación de Joysticks",
-          desc: "Drift de analógicos, botones, flex y puerto de carga",
-          accent: "text-emerald-300"
-        },
-        {
-          title: "Flasheo, HEN, RGH y Software",
-          desc: "Instalación, destrabe, actualización y optimización",
-          accent: "text-amber-300"
-        },
-        {
-          title: "Accesorios e Impresión 3D",
-          desc: "Soportes de pared, stands para joysticks y piezas a medida",
-          accent: "text-fuchsia-300"
-        }
-      ],
       catalogConsoles: ["PS1", "PS2", "PS3", "PS4", "PS5", "PSP", "Wii", "Xbox", "Xbox 360 RGH"]
     };
 
@@ -691,6 +664,124 @@
       yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
     }
 
+    // Dynamic Services by Selected Console
+    const getServicesForConsole = (consoleName) => {
+      const baseMicro = {
+        title: "Micro-soldadura y Puerto HDMI",
+        desc: "Cambio de HDMI, IC de video, pistas y fallas de placa",
+        accent: "text-purple-300"
+      };
+      const baseJoysticks = {
+        title: "Reparación de Joysticks",
+        desc: "Drift de analógicos, botones, flex y puerto de carga",
+        accent: "text-emerald-300"
+      };
+      const baseFlasheo = {
+        title: "Flasheo, HEN, RGH y Software",
+        desc: "Instalación, destrabe, actualización y optimización",
+        accent: "text-amber-300"
+      };
+      const base3D = {
+        title: "Accesorios e Impresión 3D",
+        desc: "Soportes de pared, stands para joysticks y piezas a medida",
+        accent: "text-fuchsia-300"
+      };
+
+      if (consoleName === "PS5") {
+        return [
+          {
+            title: "Limpieza Profunda y Metal Líquido",
+            desc: "Limpieza interna completa + mantenimiento de metal líquido (no lleva pasta)",
+            accent: "text-cyan-300",
+            badge: "PS5"
+          },
+          baseMicro,
+          baseJoysticks,
+          base3D
+        ];
+      }
+
+      if (consoleName === "PS4") {
+        return [
+          {
+            title: "Limpieza + Pasta MX-4 + Pads Térmicos",
+            desc: "Combo completo: pasta Arctic MX-4 + reemplazo de pads en memorias",
+            accent: "text-cyan-300",
+            badge: "RECOMENDADO"
+          },
+          {
+            title: "Limpieza + Pasta Térmica Arctic MX-4",
+            desc: "Limpieza interna completa con pasta térmica de mayor rendimiento",
+            accent: "text-cyan-300"
+          },
+          {
+            title: "Limpieza + Pasta Térmica Común (Gris)",
+            desc: "Limpieza interna completa y cambio de pasta estándar",
+            accent: "text-slate-300"
+          },
+          baseMicro,
+          baseJoysticks,
+          baseFlasheo,
+          base3D
+        ];
+      }
+
+      if (consoleName === "PS3") {
+        return [
+          {
+            title: "Limpieza + Pasta Térmica Arctic MX-4",
+            desc: "Limpieza interna completa con pasta térmica de mayor calidad",
+            accent: "text-cyan-300",
+            badge: "RECOMENDADO"
+          },
+          {
+            title: "Limpieza + Pasta Térmica Común (Gris)",
+            desc: "Limpieza interna completa y cambio de pasta estándar",
+            accent: "text-slate-300"
+          },
+          baseMicro,
+          baseJoysticks,
+          baseFlasheo,
+          base3D
+        ];
+      }
+
+      if (consoleName === "Joystick") {
+        return [baseJoysticks, base3D, baseMicro];
+      }
+
+      if (consoleName === "Otro") {
+        return [base3D, baseMicro, baseJoysticks];
+      }
+
+      if (consoleName) {
+        return [
+          {
+            title: "Limpieza y Mantenimiento Térmico",
+            desc: "Limpieza interna completa y cambio de pasta térmica (común o MX-4)",
+            accent: "text-cyan-300"
+          },
+          baseMicro,
+          baseJoysticks,
+          baseFlasheo,
+          base3D
+        ];
+      }
+
+      // Vista general sin consola elegida
+      return [
+        {
+          title: "Limpieza y Mantenimiento Térmico",
+          desc: "PS5: Metal líquido • PS3/PS4: Pasta común o MX-4 (+ pads térmicos en PS4)",
+          accent: "text-cyan-300"
+        },
+        baseMicro,
+        baseJoysticks,
+        baseFlasheo,
+        base3D
+      ];
+    };
+
     // Services Modal State & Rendering
     let selectedConsole = "";
     const servicesListEl = document.getElementById("services-list");
@@ -704,16 +795,21 @@
       );
 
       servicesListEl.innerHTML = "";
-      CONFIG.services.forEach((srv) => {
-        const msg = `Hola! Te escribo desde ChipeadorOnline. Quiero pedir presupuesto por: ${srv.title}${prefix}.`;
+      getServicesForConsole(selectedConsole).forEach((srv) => {
+        const msg = `Hola! Te escribo desde ChipeadorOnline. Quiero pedir presupuesto${prefix}: ${srv.title}.`;
         const link = document.createElement("a");
         link.href = buildWaUrl(msg);
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.className = "rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-cyan-400/50 px-3.5 py-2.5 flex items-center justify-between gap-3 transition group";
+
+        const badgeHtml = srv.badge
+          ? `<span class="ml-1.5 inline-block align-middle text-[9px] font-bold tracking-wider px-1.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-200 border border-cyan-400/40">${srv.badge}</span>`
+          : "";
+
         link.innerHTML = `
           <div class="min-w-0">
-            <div class="text-sm font-semibold text-white leading-snug">${srv.title}</div>
+            <div class="text-sm font-semibold text-white leading-snug">${srv.title}${badgeHtml}</div>
             <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">${srv.desc}</div>
           </div>
           <span class="${srv.accent} text-xs font-bold shrink-0 group-hover:translate-x-0.5 transition-transform">WA ›</span>
