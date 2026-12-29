@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChipeadorOnline — Reparación de Consolas y Micro-soldadura</title>
-  <meta name="description" content="ChipeadorOnline en Sarandí, Avellaneda. Reparación de consolas PS3, PS4, PS5 y Xbox, micro-soldadura HDMI/IC, reparación de joysticks, flasheo y accesorios 3D. Turnos y presupuestos por WhatsApp." />
+  <meta name="description" content="ChipeadorOnline en Sarandí, Avellaneda. Reparación de consolas PS1, PS2, PS3, PS4, PS5, PSP, Wii, Xbox y Xbox 360 RGH. Micro-soldadura HDMI/IC, joysticks, flasheo y accesorios 3D." />
   <meta name="theme-color" content="#07090f" />
 
   <!-- Open Graph / Vista previa al compartir -->
@@ -452,7 +452,7 @@
               ACTUALIZANDO
             </span>
           </div>
-          <p class="text-xs text-slate-400 mt-0.5 leading-snug">PS3 • PS4 • PS5 • Xbox — Pedí la lista por WhatsApp</p>
+          <p class="text-xs text-slate-400 mt-0.5 leading-snug">PS1 • PS2 • PS3 • PS4 • PS5 • PSP • Wii • Xbox • Xbox 360 RGH</p>
         </div>
       </div>
       <span class="text-amber-300/75 group-hover:translate-x-1 transition-transform text-xl shrink-0" aria-hidden="true">›</span>
@@ -563,6 +563,11 @@
           <button type="button" data-console="PS5" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">PS5</button>
           <button type="button" data-console="PS4" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">PS4</button>
           <button type="button" data-console="PS3" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">PS3</button>
+          <button type="button" data-console="PS2" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">PS2</button>
+          <button type="button" data-console="PS1" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">PS1</button>
+          <button type="button" data-console="PSP" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">PSP</button>
+          <button type="button" data-console="Wii" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Wii</button>
+          <button type="button" data-console="Xbox 360 RGH" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Xbox 360</button>
           <button type="button" data-console="Xbox" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Xbox</button>
           <button type="button" data-console="Joystick" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Joystick</button>
           <button type="button" data-console="Otro" class="console-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Otro / 3D</button>
@@ -585,8 +590,8 @@
   </div>
 
   <!-- Modal 2: Catálogo de Juegos y Packs -->
-  <div id="catalog-modal" class="modal-shell fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="catalog-heading">
-    <div class="modal-card w-full max-w-sm rounded-3xl bg-[#0d1322]/98 border border-amber-400/40 shadow-[0_0_45px_rgba(245,158,11,0.2)] p-6 text-center">
+  <div id="catalog-modal" class="modal-shell fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="catalog-heading">
+    <div class="modal-card w-full max-w-sm max-h-[88vh] overflow-y-auto rounded-3xl bg-[#0d1322]/98 border border-amber-400/40 shadow-[0_0_45px_rgba(245,158,11,0.2)] p-5 sm:p-6 text-center">
       <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center mx-auto mb-3.5 text-amber-300">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <rect x="2" y="6" width="20" height="12" rx="6" />
@@ -642,8 +647,8 @@
           accent: "text-emerald-300"
         },
         {
-          title: "Flasheo, HEN y Software",
-          desc: "Instalación, actualización y optimización de sistema",
+          title: "Flasheo, HEN, RGH y Software",
+          desc: "Instalación, destrabe, actualización y optimización",
           accent: "text-amber-300"
         },
         {
@@ -652,7 +657,7 @@
           accent: "text-fuchsia-300"
         }
       ],
-      catalogConsoles: ["PS3", "PS4", "PS5", "Xbox"]
+      catalogConsoles: ["PS1", "PS2", "PS3", "PS4", "PS5", "PSP", "Wii", "Xbox", "Xbox 360 RGH"]
     };
 
     const cleanWa = CONFIG.whatsappNumber.replace(/\D/g, "");
@@ -732,12 +737,13 @@
 
     // Catalog Console Quick Buttons
     const catalogConsolesEl = document.getElementById("catalog-consoles");
-    CONFIG.catalogConsoles.forEach((name) => {
+    CONFIG.catalogConsoles.forEach((name, idx) => {
       const link = document.createElement("a");
+      const isOddLast = idx === CONFIG.catalogConsoles.length - 1 && CONFIG.catalogConsoles.length % 2 !== 0;
       link.href = buildWaUrl(`Hola! Quiero consultar por el catálogo de juegos y packs para ${name}.`);
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.className = "py-2.5 px-3 rounded-xl bg-white/5 hover:bg-amber-400/15 border border-white/15 hover:border-amber-300/60 text-sm font-semibold text-white transition";
+      link.className = `py-2.5 px-3 rounded-xl bg-white/5 hover:bg-amber-400/15 border border-white/15 hover:border-amber-300/60 text-sm font-semibold text-white transition ${isOddLast ? "col-span-2" : ""}`;
       link.textContent = `Juegos ${name}`;
       catalogConsolesEl.appendChild(link);
     });
